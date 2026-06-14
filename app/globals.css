@@ -1,0 +1,337 @@
+:root {
+  --bg: #fafbfc;
+  --panel: #ffffff;
+  --panel-2: #f3f5f7;
+  --text: #1a1d21;
+  --muted: #6b7280;
+  --accent: #4cd494;
+  --accent-hover: #5ee2a0;
+  --accent-text: #07301d;
+  --danger: #dc2626;
+  --border: #e4e7eb;
+  --border-strong: #d1d5db;
+  --highlight-orange-bg: rgba(255, 176, 71, 0.25);
+  --highlight-orange-border: rgba(255, 138, 0, 0.55);
+  --highlight-blue-bg: rgba(95, 158, 255, 0.18);
+  --highlight-blue-border: rgba(48, 110, 230, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  height: 100%;
+}
+
+.shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.dictate-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 120ms ease, transform 80ms ease;
+}
+.dictate-btn:hover { background: var(--accent-hover); }
+.dictate-btn:active { transform: scale(0.98); }
+.dictate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dictate-btn.recording { background: var(--danger); color: #fff; }
+.dictate-btn.recording:hover { background: #ef4444; }
+
+.icon-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; opacity: 0.85;
+}
+.dictate-btn.recording .icon-dot {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.6); opacity: 0.35; }
+}
+
+.secondary-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.secondary-btn:hover:not(:disabled) { background: var(--panel-2); }
+.secondary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.model-toggle {
+  display: inline-flex;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.model-toggle button {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.model-toggle button:hover:not(:disabled):not(.active) {
+  color: var(--text);
+}
+.model-toggle button.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.model-toggle button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cost-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.cost-meter .cost-label {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.cost-meter .cost-value {
+  color: var(--text);
+  font-weight: 500;
+}
+.cost-meter .cost-value.total {
+  color: var(--accent-text);
+  background: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.cost-meter .cost-divider {
+  color: var(--border-strong);
+}
+
+.status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.status .listening-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-strong);
+}
+.status.listening .listening-dot {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.level {
+  width: 80px; height: 4px;
+  background: var(--panel-2);
+  border-radius: 2px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.level > div {
+  height: 100%;
+  background: var(--accent);
+  transition: width 80ms linear;
+}
+
+.report {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  min-height: 320px;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  white-space: pre-wrap;
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.report:empty::before {
+  content: "Click Dictate and begin reading. Sentences will appear here as you speak, and refine when you pause.";
+  color: var(--muted);
+  font-style: italic;
+}
+
+.report.error { color: var(--danger); }
+
+/* Highlight rules.
+   - .highlight-cleaning: text the model is processing (or about to process). Light orange.
+   - .highlight-cleaned: text the model has cleaned, while session is ongoing. Light blue.
+   - No class: finalized text after the session ends. */
+.highlight-cleaning,
+.highlight-cleaned {
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin: 0 -1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+.highlight-cleaning {
+  background: var(--highlight-orange-bg);
+  box-shadow: inset 0 -1px 0 var(--highlight-orange-border);
+}
+.highlight-cleaned {
+  background: var(--highlight-blue-bg);
+  box-shadow: inset 0 -1px 0 var(--highlight-blue-border);
+}
+
+/* Live preview from the browser's Web Speech API. Streams while the user
+   speaks, before Whisper has finalized the segment. Shown in muted grey
+   so it's clearly distinct from the orange (queued) and blue (cleaned). */
+.interim-text {
+  color: var(--muted);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.how-it-works {
+  margin: 18px 0 0;
+  padding: 16px 20px 16px 36px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  list-style: decimal;
+}
+.how-it-works li {
+  margin: 0;
+  padding-left: 2px;
+}
+.how-it-works li + li {
+  margin-top: 4px;
+}
+.how-it-works strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Login page */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.login-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.login-subtitle {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.login-input {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.login-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 212, 148, 0.18);
+}
+.login-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.login-btn:hover:not(:disabled) { background: var(--accent-hover); }
+.login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.login-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
